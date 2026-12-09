@@ -228,10 +228,3 @@ I am interested in connecting with developers, researchers, and professionals wo
 - Artificial Intelligence & Machine Learning
 - Aerial Robotics
 
-**Building intelligent machines to solve real-world challenges!**
-
----
-
-⭐ If you find this project interesting, consider giving the repository a star and sharing your feedback.
-
-#RESQX #PhysicalAI #Robotics #SearchAndRescue #AutonomousRobots #Webots #Python #ArtificialIntelligence
