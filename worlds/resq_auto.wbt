@@ -1,0 +1,145 @@
+#VRML_SIM R2025a utf8
+# RESQ-X XR-4A - disaster-rescue test world (robot + arena + 6 victims)
+
+EXTERNPROTO "../protos/robot_design.proto"
+EXTERNPROTO "../protos/environment_design.proto"
+
+WorldInfo {
+  title "RESQ-X XR-4A rescue simulation"
+  coordinateSystem "NUE"
+  gravity 9.81
+  basicTimeStep 8
+  FPS 30
+}
+Viewpoint {
+  orientation -0.2402 -0.9406 -0.2402 1.6320
+  position -19 5 9
+  follow "resq_chassis"
+}
+Background {
+  skyColor [ 0.62 0.76 0.92 ]
+}
+DirectionalLight {
+  direction -0.4 -1 -0.3
+  intensity 1.4
+  ambientIntensity 0.5
+  castShadows TRUE
+}
+
+environment_design {
+}
+
+robot_design {
+  translation -12 0.45 9
+  rotation 0 1 0 -1.5708
+  controller "resq_auto"
+}
+
+# ----------------------------------------------------------------- victims (found by the cameras, model = "victim_N")
+DEF VICTIM_1 Solid {
+  translation -14.5 0 16
+  rotation 0 1 0 0.6
+  name "victim_1"
+  model "victim_1"
+  recognitionColors [ 1 0.45 0 ]
+  children [
+    Shape { appearance PBRAppearance { baseColor 0.95 0.85 0.1 roughness 1 metalness 0 } geometry Box { size 1.0 0.012 2.0 } }
+    Transform { translation 0 0.10 0 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.42 0.16 0.55 } } ] }
+    Transform { translation 0 0.13 -0.38 children [ Shape { appearance PBRAppearance { baseColor 0.85 0.65 0.5 roughness 0.9 metalness 0 } geometry Sphere { radius 0.11 subdivision 2 } } ] }
+    Transform { translation -0.11 0.075 0.62 children [ Shape { appearance PBRAppearance { baseColor 0.15 0.25 0.5 roughness 0.9 metalness 0 } geometry Box { size 0.14 0.13 0.75 } } ] }
+    Transform { translation 0.11 0.075 0.62 children [ Shape { appearance PBRAppearance { baseColor 0.15 0.25 0.5 roughness 0.9 metalness 0 } geometry Box { size 0.14 0.13 0.75 } } ] }
+    Transform { translation -0.28 0.07 -0.05 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.1 0.1 0.55 } } ] }
+    Transform { translation 0.28 0.07 -0.05 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.1 0.1 0.55 } } ] }
+  ]
+  boundingObject Transform { translation 0 0.1 0.15 children [ Box { size 0.7 0.2 1.5 } ] }
+}
+
+DEF VICTIM_2 Solid {
+  translation 13.5 0 17.5
+  rotation 0 1 0 -0.9
+  name "victim_2"
+  model "victim_2"
+  recognitionColors [ 1 0.45 0 ]
+  children [
+    Shape { appearance PBRAppearance { baseColor 0.95 0.85 0.1 roughness 1 metalness 0 } geometry Box { size 1.0 0.012 2.0 } }
+    Transform { translation 0 0.10 0 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.42 0.16 0.55 } } ] }
+    Transform { translation 0 0.13 -0.38 children [ Shape { appearance PBRAppearance { baseColor 0.85 0.65 0.5 roughness 0.9 metalness 0 } geometry Sphere { radius 0.11 subdivision 2 } } ] }
+    Transform { translation -0.11 0.075 0.62 children [ Shape { appearance PBRAppearance { baseColor 0.15 0.25 0.5 roughness 0.9 metalness 0 } geometry Box { size 0.14 0.13 0.75 } } ] }
+    Transform { translation 0.11 0.075 0.62 children [ Shape { appearance PBRAppearance { baseColor 0.15 0.25 0.5 roughness 0.9 metalness 0 } geometry Box { size 0.14 0.13 0.75 } } ] }
+    Transform { translation -0.28 0.07 -0.05 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.1 0.1 0.55 } } ] }
+    Transform { translation 0.28 0.07 -0.05 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.1 0.1 0.55 } } ] }
+  ]
+  boundingObject Transform { translation 0 0.1 0.15 children [ Box { size 0.7 0.2 1.5 } ] }
+}
+
+DEF VICTIM_3 Solid {
+  translation 11 0 -17
+  rotation 0 1 0 2.1
+  name "victim_3"
+  model "victim_3"
+  recognitionColors [ 1 0.45 0 ]
+  children [
+    Shape { appearance PBRAppearance { baseColor 0.95 0.85 0.1 roughness 1 metalness 0 } geometry Box { size 1.0 0.012 2.0 } }
+    Transform { translation 0 0.10 0 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.42 0.16 0.55 } } ] }
+    Transform { translation 0 0.13 -0.38 children [ Shape { appearance PBRAppearance { baseColor 0.85 0.65 0.5 roughness 0.9 metalness 0 } geometry Sphere { radius 0.11 subdivision 2 } } ] }
+    Transform { translation -0.11 0.075 0.62 children [ Shape { appearance PBRAppearance { baseColor 0.15 0.25 0.5 roughness 0.9 metalness 0 } geometry Box { size 0.14 0.13 0.75 } } ] }
+    Transform { translation 0.11 0.075 0.62 children [ Shape { appearance PBRAppearance { baseColor 0.15 0.25 0.5 roughness 0.9 metalness 0 } geometry Box { size 0.14 0.13 0.75 } } ] }
+    Transform { translation -0.28 0.07 -0.05 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.1 0.1 0.55 } } ] }
+    Transform { translation 0.28 0.07 -0.05 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.1 0.1 0.55 } } ] }
+  ]
+  boundingObject Transform { translation 0 0.1 0.15 children [ Box { size 0.7 0.2 1.5 } ] }
+}
+
+DEF VICTIM_4 Solid {
+  translation -10 0 -17.5
+  rotation 0 1 0 1.2
+  name "victim_4"
+  model "victim_4"
+  recognitionColors [ 1 0.45 0 ]
+  children [
+    Shape { appearance PBRAppearance { baseColor 0.95 0.85 0.1 roughness 1 metalness 0 } geometry Box { size 1.0 0.012 2.0 } }
+    Transform { translation 0 0.10 0 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.42 0.16 0.55 } } ] }
+    Transform { translation 0 0.13 -0.38 children [ Shape { appearance PBRAppearance { baseColor 0.85 0.65 0.5 roughness 0.9 metalness 0 } geometry Sphere { radius 0.11 subdivision 2 } } ] }
+    Transform { translation -0.11 0.075 0.62 children [ Shape { appearance PBRAppearance { baseColor 0.15 0.25 0.5 roughness 0.9 metalness 0 } geometry Box { size 0.14 0.13 0.75 } } ] }
+    Transform { translation 0.11 0.075 0.62 children [ Shape { appearance PBRAppearance { baseColor 0.15 0.25 0.5 roughness 0.9 metalness 0 } geometry Box { size 0.14 0.13 0.75 } } ] }
+    Transform { translation -0.28 0.07 -0.05 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.1 0.1 0.55 } } ] }
+    Transform { translation 0.28 0.07 -0.05 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.1 0.1 0.55 } } ] }
+  ]
+  boundingObject Transform { translation 0 0.1 0.15 children [ Box { size 0.7 0.2 1.5 } ] }
+}
+
+DEF VICTIM_5 Solid {
+  translation 7.5 0 -10
+  rotation 0 1 0 -2.4
+  name "victim_5"
+  model "victim_5"
+  recognitionColors [ 1 0.45 0 ]
+  children [
+    Shape { appearance PBRAppearance { baseColor 0.95 0.85 0.1 roughness 1 metalness 0 } geometry Box { size 1.0 0.012 2.0 } }
+    Transform { translation 0 0.10 0 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.42 0.16 0.55 } } ] }
+    Transform { translation 0 0.13 -0.38 children [ Shape { appearance PBRAppearance { baseColor 0.85 0.65 0.5 roughness 0.9 metalness 0 } geometry Sphere { radius 0.11 subdivision 2 } } ] }
+    Transform { translation -0.11 0.075 0.62 children [ Shape { appearance PBRAppearance { baseColor 0.15 0.25 0.5 roughness 0.9 metalness 0 } geometry Box { size 0.14 0.13 0.75 } } ] }
+    Transform { translation 0.11 0.075 0.62 children [ Shape { appearance PBRAppearance { baseColor 0.15 0.25 0.5 roughness 0.9 metalness 0 } geometry Box { size 0.14 0.13 0.75 } } ] }
+    Transform { translation -0.28 0.07 -0.05 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.1 0.1 0.55 } } ] }
+    Transform { translation 0.28 0.07 -0.05 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.1 0.1 0.55 } } ] }
+  ]
+  boundingObject Transform { translation 0 0.1 0.15 children [ Box { size 0.7 0.2 1.5 } ] }
+}
+
+DEF VICTIM_6 Solid {
+  translation -9 0 10
+  rotation 0 1 0 0.3
+  name "victim_6"
+  model "victim_6"
+  recognitionColors [ 1 0.45 0 ]
+  children [
+    Shape { appearance PBRAppearance { baseColor 0.95 0.85 0.1 roughness 1 metalness 0 } geometry Box { size 1.0 0.012 2.0 } }
+    Transform { translation 0 0.10 0 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.42 0.16 0.55 } } ] }
+    Transform { translation 0 0.13 -0.38 children [ Shape { appearance PBRAppearance { baseColor 0.85 0.65 0.5 roughness 0.9 metalness 0 } geometry Sphere { radius 0.11 subdivision 2 } } ] }
+    Transform { translation -0.11 0.075 0.62 children [ Shape { appearance PBRAppearance { baseColor 0.15 0.25 0.5 roughness 0.9 metalness 0 } geometry Box { size 0.14 0.13 0.75 } } ] }
+    Transform { translation 0.11 0.075 0.62 children [ Shape { appearance PBRAppearance { baseColor 0.15 0.25 0.5 roughness 0.9 metalness 0 } geometry Box { size 0.14 0.13 0.75 } } ] }
+    Transform { translation -0.28 0.07 -0.05 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.1 0.1 0.55 } } ] }
+    Transform { translation 0.28 0.07 -0.05 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.9 metalness 0 } geometry Box { size 0.1 0.1 0.55 } } ] }
+  ]
+  boundingObject Transform { translation 0 0.1 0.15 children [ Box { size 0.7 0.2 1.5 } ] }
+}
